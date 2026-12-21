@@ -1,0 +1,30 @@
+{
+  "name": "bling-nuvemshop-sync",
+  "version": "1.0.0",
+  "description": "Sincroniza estoque do Bling (API v3) com a Nuvemshop via webhooks, com fila, reprocessamento, anti-duplicação e logs estruturados.",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node --no-warnings dist/server.js",
+    "build": "tsc -p tsconfig.json",
+    "demo": "tsx src/demo.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
