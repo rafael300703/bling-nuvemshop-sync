@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { createApp, STOCK_JOB } from "./app.js";
 import { BlingHttpClient } from "./clients/bling.js";
 import { MockBling, MockNuvemshop } from "./clients/mocks.js";
@@ -8,6 +9,9 @@ import { openDatabase, Store } from "./db.js";
 import { createLogger } from "./logger.js";
 import { Worker, defaultRetryPolicy } from "./queue/worker.js";
 import { syncProductStock } from "./sync/stockSync.js";
+
+// Carrega o .env se existir. Variáveis já definidas no ambiente (Docker, painel do host) têm prioridade.
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 const config = loadConfig();
 const logger = createLogger(config.LOG_LEVEL, { service: "bling-nuvemshop-sync" });
