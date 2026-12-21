@@ -88,6 +88,16 @@ Para produção, use `MODE=live` e preencha as credenciais do app do Bling e da 
    ```
    O script é idempotente: se o SKU já existir, ele pula. Os mesmos SKUs (`RZ-CAM-PRETA-M`, `RZ-CANECA-300`, `RZ-BONE-AZUL`) precisam existir no Bling para o webhook casar os produtos.
 
+### Preparando o Bling
+
+1. Em **Cadastro de aplicativos**, crie um app privado com os escopos Produtos, Controle de Estoque e Depósitos de Estoque. Copie o Client ID e o Client Secret para `BLING_CLIENT_ID` e `BLING_CLIENT_SECRET`. O Bling assina os webhooks com o Client Secret, então use o mesmo valor em `BLING_WEBHOOK_SECRET`.
+2. Gere o refresh token inicial. O code expira em cerca de 1 minuto:
+   ```bash
+   node --env-file=.env --import tsx scripts/bling-token.ts          # mostra o link de autorização
+   node --env-file=.env --import tsx scripts/bling-token.ts <code>   # troca o code pelo refresh token
+   ```
+3. Exponha o servidor local com um túnel (por exemplo `cloudflared tunnel --url http://localhost:3000`). No app do Bling, em **Webhooks**, cadastre o servidor `https://<seu-tunel>/webhooks/bling` e ative os eventos de **Estoques**.
+
 ## Testes
 
 ```bash
