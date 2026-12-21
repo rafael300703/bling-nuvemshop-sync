@@ -75,6 +75,19 @@ curl localhost:3000/health
 
 Para produção, use `MODE=live` e preencha as credenciais do app do Bling e da Nuvemshop no `.env`. O serviço não sobe se faltar alguma.
 
+### Preparando uma loja de teste da Nuvemshop
+
+1. No portal de parceiros, crie uma loja demo e um aplicativo com a permissão **Write products**.
+2. Instale o app na loja demo. O código de autorização expira em minutos. Para trocá-lo pelo token, use o curl que o portal mostra ou:
+   ```bash
+   NUVEMSHOP_CLIENT_ID=... NUVEMSHOP_CLIENT_SECRET=... npx tsx scripts/nuvemshop-token.ts <code>
+   ```
+3. Coloque `NUVEMSHOP_STORE_ID` (o `user_id` da resposta), `NUVEMSHOP_ACCESS_TOKEN` e `NUVEMSHOP_USER_AGENT` no `.env` e cadastre os produtos de teste:
+   ```bash
+   node --env-file=.env --import tsx scripts/seed-nuvemshop.ts
+   ```
+   O script é idempotente: se o SKU já existir, ele pula. Os mesmos SKUs (`RZ-CAM-PRETA-M`, `RZ-CANECA-300`, `RZ-BONE-AZUL`) precisam existir no Bling para o webhook casar os produtos.
+
 ## Testes
 
 ```bash
