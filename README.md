@@ -94,7 +94,7 @@ Para produção, use `MODE=live` e preencha as credenciais do app do Bling e da 
 2. Gere o refresh token inicial. O code expira em cerca de 1 minuto:
    ```bash
    node --env-file=.env --import tsx scripts/bling-token.ts          # mostra o link de autorização
-   node --env-file=.env --import tsx scripts/bling-token.ts <code>   # troca o code pelo refresh token
+   node --env-file=.env --import tsx scripts/bling-token.ts "<url>"  # cole a URL de retorno inteira
    ```
 3. Exponha o servidor local com um túnel (por exemplo `cloudflared tunnel --url http://localhost:3000`). No app do Bling, em **Webhooks**, cadastre o servidor `https://<seu-tunel>/webhooks/bling` e ative os eventos de **Estoques**.
 
