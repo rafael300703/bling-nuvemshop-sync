@@ -29,7 +29,7 @@ async function main(): Promise<number> {
     console.log("Abra este link no navegador logado no Bling e autorize o app:\n");
     console.log(`https://www.bling.com.br/Api/v3/oauth/authorize?response_type=code&client_id=${clientId}&state=${state}\n`);
     console.log('Depois copie a URL inteira da barra de endereço (com ?code=...) e rode de novo, entre aspas:\n  node --env-file=.env --import tsx scripts/bling-token.ts "COLE_A_URL"');
-  return 0;
+    return 0;
 }
 
 const basic = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
