@@ -4,6 +4,8 @@ Serviço em Node.js + TypeScript que mantém o estoque da loja Nuvemshop igual a
 
 O foco não é só "funcionar no teste", e sim **continuar funcionando em produção**, quando as APIs ficam instáveis, os webhooks chegam repetidos ou fora de ordem e o servidor reinicia no meio do processo.
 
+**Validado nas APIs reais** (dez/2026): conta Bling e loja demo da Nuvemshop, com webhook de estoque entregue pelo Bling através de um túnel. Uma saída de estoque lançada no Bling atualizou o produto correspondente na Nuvemshop em poucos segundos.
+
 ## Rodando a demonstração (sem credenciais)
 
 ```bash
